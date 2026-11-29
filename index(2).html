@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="One Day at a Time: a welcoming place for encouragement, recovery, and taking the next small step.">
+  <title>One Day at a Time | Recovery & Encouragement</title>
+  <style>
+    :root { --ink:#21313b; --muted:#60717b; --cream:#f7f5ef; --green:#477b68; --mint:#dcece4; --peach:#f4e1d5; --white:#fff; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif; background:var(--cream); color:var(--ink); line-height:1.65; }
+    header { background:linear-gradient(135deg,#dcece4,#f4e1d5); padding:28px 18px 38px; text-align:center; }
+    .wrap { width:min(920px,92%); margin:auto; }
+    .brand { font-size:clamp(2rem,7vw,3.2rem); line-height:1.15; margin:8px 0; letter-spacing:-.03em; }
+    header p { margin:12px auto 20px; max-width:620px; font-size:1.1rem; }
+    nav { display:flex; justify-content:center; gap:10px; flex-wrap:wrap; }
+    nav a { color:var(--ink); text-decoration:none; background:#ffffffb8; border:1px solid #ffffff90; border-radius:999px; padding:8px 14px; font-weight:600; }
+    main { padding:26px 0 46px; }
+    section { background:var(--white); border-radius:18px; padding:22px; margin:16px 0; box-shadow:0 4px 18px #243b3010; }
+    h2 { margin-top:0; font-size:1.45rem; }
+    .daily { background:var(--green); color:white; text-align:center; padding:26px 20px; }
+    .daily h2 { margin-bottom:8px; }
+    .daily p { font-size:1.15rem; max-width:700px; margin:8px auto; }
+    .steps { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:12px; }
+    .step { background:#f4f8f5; padding:15px; border-radius:14px; }
+    .step strong { display:block; margin-bottom:5px; }
+    .btn { display:inline-block; background:var(--green); color:white; padding:10px 16px; border-radius:10px; text-decoration:none; font-weight:700; margin:5px 5px 0 0; }
+    .soft { color:var(--muted); }
+    .journal textarea { width:100%; min-height:130px; font:inherit; padding:12px; border:1px solid #cbd7d1; border-radius:12px; background:#fbfdfb; }
+    .journal small { color:var(--muted); }
+    footer { text-align:center; color:var(--muted); padding:20px 12px 32px; }
+    a { color:#356e59; }
+    @media (prefers-reduced-motion: reduce) { * { scroll-behavior:auto; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div aria-hidden="true">🌿</div>
+      <h1 class="brand">One Day at a Time</h1>
+      <p>You don't have to figure out forever today. Just take the next step, breathe, and give yourself another chance.</p>
+      <nav aria-label="Main navigation">
+        <a href="#today">Today's encouragement</a>
+        <a href="#cravings">When it feels hard</a>
+        <a href="#journal">Recovery journal</a>
+        <a href="#support">Find support</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <section id="today" class="daily">
+      <h2>🌱 A reminder for today</h2>
+      <p>Progress doesn't have to be perfect to be real. Every moment you choose to keep going matters. Be gentle with yourself today.</p>
+    </section>
+    <section>
+      <h2>Welcome, just as you are</h2>
+      <p>Recovery is a personal journey. Whether you're starting over, celebrating a milestone, or simply trying to make it through this moment, you deserve kindness and support. There is no need to compare your path with anyone else's.</p>
+      <div class="steps">
+        <div class="step"><strong>💚 Start small</strong>Focus on the next helpful choice, not every choice you'll ever have to make.</div>
+        <div class="step"><strong>🫶 Reach out</strong>Let a safe person know what you're feeling. You don't have to carry it alone.</div>
+        <div class="step"><strong>🌤️ Begin again</strong>A difficult day doesn't erase your worth or mean you can't try again.</div>
+      </div>
+    </section>
+    <section id="cravings">
+      <h2>When a craving or hard moment hits</h2>
+      <p>Try making the moment smaller and giving yourself a little time before acting.</p>
+      <div class="steps">
+        <div class="step"><strong>1. Pause</strong>Take a few slow breaths and notice what's happening without judging yourself.</div>
+        <div class="step"><strong>2. Change your scene</strong>Move to another room or step outside somewhere safe. Drink water or eat something if you need it.</div>
+        <div class="step"><strong>3. Contact someone</strong>Text or call a supportive person and tell them you could use company or a check-in.</div>
+        <div class="step"><strong>4. Take it minute by minute</strong>You only need to focus on the next manageable moment.</div>
+      </div>
+      <p class="soft">If you're worried about withdrawal symptoms or your safety, contact a healthcare professional or seek urgent medical help. Alcohol withdrawal can be dangerous.</p>
+    </section>
+    <section id="journal" class="journal">
+      <h2>📝 A little space to reflect</h2>
+      <p>What is one thing I can do to care for myself today?</p>
+      <textarea aria-label="Personal recovery reflection" placeholder="Write a thought, a hope, a win, or anything you need to get off your chest..."></textarea>
+      <small>Your writing stays in this page only. This journal box does not save entries.</small>
+    </section>
+    <section id="support">
+      <h2>You're not alone</h2>
+      <p>Support can come from a trusted person, a healthcare professional, a peer recovery group, or a community service. If you're in the United States and need someone to talk to about mental health or substance-related distress, you can call or text <strong>988</strong>. For immediate danger or a medical emergency, call <strong>911</strong>.</p>
+      <a class="btn" href="https://988lifeline.org/" target="_blank" rel="noopener noreferrer">Visit 988 Lifeline</a>
+      <a class="btn" href="https://www.samhsa.gov/find-help" target="_blank" rel="noopener noreferrer">Find support through SAMHSA</a>
+    </section>
+  </main>
+  <footer><p>One Day at a Time 🌿<br>Take what helps. Leave what doesn't. Keep going.</p></footer>
+</body>
+</html>
