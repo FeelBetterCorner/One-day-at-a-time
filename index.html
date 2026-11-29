@@ -31,28 +31,27 @@
     footer { text-align:center; color:var(--muted); padding:20px 12px 32px; }
     a { color:#356e59; }
     @media (prefers-reduced-motion: reduce) { * { scroll-behavior:auto; } }
-  .feel-better {
-  background: linear-gradient(135deg, #ffe0f0, #d9f0ff, #e5ffd9);
-  border-radius: 20px;
-  padding: 20px;
-  margin: 20px 0;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
-}
-
-.feel-better h2 {
-  color: #a23d8f;
-}
-
-.feel-better button {
-  border: none;
-  border-radius: 12px;
-  padding: 12px;
-  margin: 5px;
-  background: #ff8fab;
-  color: white;
-  font-size: 16px;
-  cursor: pointer;
-</style>
+    .feel-better {
+      background: linear-gradient(135deg, #ffe0f0, #d9f0ff, #e5ffd9);
+      border-radius: 20px;
+      padding: 20px;
+      margin: 20px 0;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    }
+    .feel-better h2 {
+      color: #a23d8f;
+    }
+    .feel-better button {
+      border: none;
+      border-radius: 12px;
+      padding: 12px;
+      margin: 5px;
+      background: #ff8fab;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+  </style>
 </head>
 <body>
   <header>
@@ -62,6 +61,7 @@
       <p>You don't have to figure out forever today. Just take the next step, breathe, and give yourself another chance.</p>
       <nav aria-label="Main navigation">
         <a href="#today">Today's encouragement</a>
+        <a href="#feel-better-corner">Feel Better Corner</a>
         <a href="#cravings">When it feels hard</a>
         <a href="#journal">Recovery journal</a>
         <a href="#support">Find support</a>
@@ -73,6 +73,580 @@
       <h2>🌱 A reminder for today</h2>
       <p>Progress doesn't have to be perfect to be real. Every moment you choose to keep going matters. Be gentle with yourself today.</p>
     </section>
+<!-- ============================================================
+  🌈 FEEL BETTER CORNER — for the "One Day at a Time" website
+  HOW TO ADD IT: paste this whole block into your index.html,
+  anywhere inside the <body> — for example right before </body>.
+  It is self-contained: its own styles (fbc- classes) and its own
+  script. It does not change or remove anything already on the page.
+  No internet, no paid services, no API keys needed. Works offline.
+  ============================================================ -->
+
+<section id="feel-better-corner" aria-label="Feel Better Corner">
+  <style>
+    /* ---------- Feel Better Corner styles (scoped, pastel rainbow) ---------- */
+    #feel-better-corner {
+      font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+      color: #4a3f55;
+      background: linear-gradient(135deg, #fff0f6 0%, #fff9e6 25%, #eafaf1 50%, #eaf4ff 75%, #f6ecff 100%);
+      border-radius: 32px;
+      padding: 28px 18px 32px;
+      margin: 32px auto;
+      max-width: 720px;
+      box-shadow: 0 8px 30px rgba(180, 140, 200, 0.25);
+      overflow: hidden;
+    }
+    #feel-better-corner .fbc-rainbow-bar {
+      height: 10px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #ffb3c7, #ffd6a5, #fdffb6, #caffbf, #9bf6ff, #bdb2ff, #ffc6ff);
+      margin: -28px -18px 20px;
+    }
+    #feel-better-corner .fbc-decor {
+      text-align: center;
+      font-size: 1.6rem;
+      letter-spacing: 6px;
+      line-height: 1.4;
+    }
+    #feel-better-corner h2 {
+      text-align: center;
+      font-size: 2rem;
+      line-height: 1.2;
+      margin: 8px 0 4px;
+      background: linear-gradient(90deg, #ff6b9d, #ff9f43, #2ec4b6, #5a8dee, #9b5de5);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: transparent;
+    }
+    #feel-better-corner .fbc-subtitle {
+      text-align: center;
+      font-size: 1.05rem;
+      color: #7a6a8a;
+      margin: 0 0 22px;
+      padding: 0 8px;
+    }
+    #feel-better-corner .fbc-card {
+      background: rgba(255, 255, 255, 0.88);
+      border-radius: 24px;
+      padding: 20px 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 16px rgba(180, 140, 200, 0.16);
+      text-align: center;
+    }
+    #feel-better-corner .fbc-card h3 {
+      font-size: 1.25rem;
+      margin: 0 0 6px;
+      color: #5a4a6a;
+    }
+    #feel-better-corner .fbc-card p.fbc-hint {
+      font-size: 0.98rem;
+      color: #8a7a99;
+      margin: 0 0 14px;
+    }
+    #feel-better-corner .fbc-btn {
+      display: inline-block;
+      min-height: 56px;
+      min-width: 200px;
+      padding: 14px 28px;
+      font-size: 1.12rem;
+      font-weight: 700;
+      font-family: inherit;
+      color: #ffffff;
+      background: linear-gradient(135deg, #ff8fab, #ffb703);
+      border: none;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(255, 143, 171, 0.45);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      touch-action: manipulation;
+    }
+    #feel-better-corner .fbc-btn:active { transform: scale(0.96); }
+    #feel-better-corner .fbc-btn.fbc-btn-blue {
+      background: linear-gradient(135deg, #5a8dee, #9b5de5);
+      box-shadow: 0 4px 14px rgba(90, 141, 238, 0.4);
+    }
+    #feel-better-corner .fbc-btn.fbc-btn-green {
+      background: linear-gradient(135deg, #2ec4b6, #80ed99);
+      box-shadow: 0 4px 14px rgba(46, 196, 182, 0.4);
+    }
+    #feel-better-corner .fbc-btn.fbc-btn-purple {
+      background: linear-gradient(135deg, #b388eb, #ff8fab);
+      box-shadow: 0 4px 14px rgba(179, 136, 235, 0.4);
+    }
+    #feel-better-corner .fbc-message {
+      min-height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+      line-height: 1.5;
+      color: #5a4a6a;
+      background: #fff7fb;
+      border: 2px dashed #ffc2d4;
+      border-radius: 18px;
+      padding: 16px;
+      margin-top: 16px;
+    }
+    #feel-better-corner .fbc-message.fbc-message-blue {
+      background: #f0f6ff;
+      border-color: #bcd4ff;
+    }
+    #feel-better-corner .fbc-affirmation {
+      font-size: 1.3rem;
+      font-weight: 600;
+      line-height: 1.5;
+      color: #6a4fa3;
+      background: linear-gradient(135deg, #f6ecff, #fff0f6);
+      border-radius: 18px;
+      padding: 18px 14px;
+      margin: 6px 0 14px;
+    }
+    #feel-better-corner .fbc-link-btn {
+      background: none;
+      border: none;
+      color: #9b5de5;
+      font-size: 1rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      text-decoration: underline;
+      padding: 10px 14px;
+      min-height: 44px;
+    }
+    /* Mood buttons */
+    #feel-better-corner .fbc-moods {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+    #feel-better-corner .fbc-mood-btn {
+      min-height: 64px;
+      padding: 10px 6px;
+      font-size: 1rem;
+      font-weight: 700;
+      font-family: inherit;
+      color: #5a4a6a;
+      background: #ffffff;
+      border: 2px solid #eadcff;
+      border-radius: 18px;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+      touch-action: manipulation;
+    }
+    #feel-better-corner .fbc-mood-btn .fbc-emoji { display: block; font-size: 1.7rem; line-height: 1.2; }
+    #feel-better-corner .fbc-mood-btn:active { transform: scale(0.95); }
+    #feel-better-corner .fbc-mood-btn.fbc-selected {
+      background: linear-gradient(135deg, #ffe5ec, #e7f6ff);
+      border-color: #ff8fab;
+    }
+    /* Gratitude */
+    #feel-better-corner .fbc-gratitude-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    #feel-better-corner .fbc-input {
+      flex: 1 1 220px;
+      min-height: 56px;
+      padding: 12px 16px;
+      font-size: 1.05rem;
+      font-family: inherit;
+      color: #4a3f55;
+      background: #ffffff;
+      border: 2px solid #d8f3dc;
+      border-radius: 999px;
+      outline: none;
+    }
+    #feel-better-corner .fbc-input:focus { border-color: #80ed99; }
+    #feel-better-corner .fbc-gratitude-list {
+      list-style: none;
+      padding: 0;
+      margin: 16px 0 0;
+      text-align: left;
+    }
+    #feel-better-corner .fbc-gratitude-list li {
+      background: #f4fff6;
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 8px;
+      font-size: 1.05rem;
+      line-height: 1.4;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    #feel-better-corner .fbc-gratitude-list .fbc-del {
+      background: none;
+      border: none;
+      font-size: 1.2rem;
+      cursor: pointer;
+      color: #b0a0c0;
+      padding: 6px 10px;
+      min-height: 44px;
+      min-width: 44px;
+    }
+    #feel-better-corner .fbc-count {
+      font-size: 0.95rem;
+      color: #8a7a99;
+      margin-top: 10px;
+    }
+    /* Breathing */
+    #feel-better-corner .fbc-breath-circle {
+      width: 170px;
+      height: 170px;
+      margin: 10px auto 6px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #caffbf, #9bf6ff 55%, #bdb2ff);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: #4a3f55;
+      box-shadow: 0 0 0 12px rgba(155, 246, 255, 0.25), 0 8px 24px rgba(150, 140, 220, 0.3);
+      transition: transform 4s ease-in-out;
+      transform: scale(1);
+    }
+    #feel-better-corner .fbc-breath-circle.fbc-inhale { transform: scale(1.35); }
+    #feel-better-corner .fbc-breath-circle.fbc-exhale { transform: scale(1); }
+    #feel-better-corner .fbc-breath-status {
+      font-size: 1.1rem;
+      color: #7a6a8a;
+      margin: 10px 0 14px;
+      min-height: 28px;
+    }
+    #feel-better-corner .fbc-footer-note {
+      text-align: center;
+      font-size: 0.95rem;
+      color: #9a8aaa;
+      margin: 8px 0 0;
+      padding: 0 10px;
+    }
+  </style>
+
+  <div class="fbc-rainbow-bar" aria-hidden="true"></div>
+  <div class="fbc-decor" aria-hidden="true">🌸 💛 ⭐ 🌈 💗 🌷</div>
+  <h2>🌈 Feel Better Corner</h2>
+  <p class="fbc-subtitle">A soft little place to pause, breathe, and feel a bit lighter. One day at a time. 💕</p>
+
+  <!-- 1. Positive message button -->
+  <div class="fbc-card">
+    <h3>💛 A Little Sunshine</h3>
+    <p class="fbc-hint">Tap the button for a brand-new uplifting message.</p>
+    <button type="button" class="fbc-btn" id="fbc-sunshine-btn">Give me a positive message ✨</button>
+    <div class="fbc-message" id="fbc-sunshine-message" aria-live="polite">Your message will appear here… 🌸</div>
+  </div>
+
+  <!-- 2. I Need Encouragement -->
+  <div class="fbc-card">
+    <h3>🤗 I Need Encouragement</h3>
+    <p class="fbc-hint">Having a difficult day? Tap below — these words are for you.</p>
+    <button type="button" class="fbc-btn fbc-btn-blue" id="fbc-encourage-btn">I need encouragement 💙</button>
+    <div class="fbc-message fbc-message-blue" id="fbc-encourage-message" aria-live="polite">You are not alone. Take a slow breath… 💙</div>
+  </div>
+
+  <!-- 3. Daily affirmation -->
+  <div class="fbc-card">
+    <h3>🌟 Today's Affirmation</h3>
+    <p class="fbc-hint">Read it slowly, then say it to yourself. A new one arrives each day.</p>
+    <div class="fbc-affirmation" id="fbc-affirmation" aria-live="polite"></div>
+    <button type="button" class="fbc-link-btn" id="fbc-affirmation-next">Show me another one ↻</button>
+  </div>
+
+  <!-- 4. Mood check-in -->
+  <div class="fbc-card">
+    <h3>💭 How Are You Feeling?</h3>
+    <p class="fbc-hint">No wrong answers here. Just tap how you feel right now.</p>
+    <div class="fbc-moods" role="group" aria-label="Choose your mood">
+      <button type="button" class="fbc-mood-btn" data-mood="happy"><span class="fbc-emoji">😊</span>Happy</button>
+      <button type="button" class="fbc-mood-btn" data-mood="sad"><span class="fbc-emoji">😢</span>Sad</button>
+      <button type="button" class="fbc-mood-btn" data-mood="stressed"><span class="fbc-emoji">😰</span>Stressed</button>
+      <button type="button" class="fbc-mood-btn" data-mood="lonely"><span class="fbc-emoji">🥺</span>Lonely</button>
+      <button type="button" class="fbc-mood-btn" data-mood="tired"><span class="fbc-emoji">😴</span>Tired</button>
+      <button type="button" class="fbc-mood-btn" data-mood="hopeful"><span class="fbc-emoji">🌈</span>Hopeful</button>
+    </div>
+    <div class="fbc-message" id="fbc-mood-message" aria-live="polite">Tap a feeling above and I'll be here for you. 💗</div>
+  </div>
+
+  <!-- 5. Gratitude -->
+  <div class="fbc-card">
+    <h3>🌷 Something I'm Grateful For</h3>
+    <p class="fbc-hint">Type one small thing you're thankful for today. It stays saved on your device.</p>
+    <div class="fbc-gratitude-row">
+      <input type="text" class="fbc-input" id="fbc-gratitude-input" placeholder="I'm grateful for…" maxlength="140" aria-label="Something you are grateful for">
+      <button type="button" class="fbc-btn fbc-btn-green" id="fbc-gratitude-btn">Add it 💚</button>
+    </div>
+    <ul class="fbc-gratitude-list" id="fbc-gratitude-list"></ul>
+    <p class="fbc-count" id="fbc-gratitude-count"></p>
+  </div>
+
+  <!-- 6. Breathing exercise -->
+  <div class="fbc-card">
+    <h3>🌿 Calm Breathing</h3>
+    <p class="fbc-hint">Follow the circle: breathe in as it grows, hold, then breathe out as it shrinks. 4 rounds.</p>
+    <div class="fbc-breath-circle" id="fbc-breath-circle">Ready?</div>
+    <p class="fbc-breath-status" id="fbc-breath-status" aria-live="polite">Tap Start when you're ready. 🌸</p>
+    <button type="button" class="fbc-btn fbc-btn-purple" id="fbc-breath-btn">Start breathing 🌬️</button>
+  </div>
+
+  <p class="fbc-footer-note">Made with love for anyone who needs a gentle moment today. 🌈 You are doing better than you think.</p>
+
+  <script>
+  (function () {
+    'use strict';
+
+    // Run only if this section is on the page.
+    var root = document.getElementById('feel-better-corner');
+    if (!root) { return; }
+
+    function $(id) { return document.getElementById(id); }
+
+    // Pick a random item, never the same one twice in a row.
+    function pickRandom(list, lastIndex) {
+      var i = lastIndex;
+      while (list.length > 1 && i === lastIndex) {
+        i = Math.floor(Math.random() * list.length);
+      }
+      return { text: list[i], index: i };
+    }
+
+    /* ---------- 1. Positive messages ---------- */
+    var sunshineMessages = [
+      "You are doing better than you think. One small step is still a step. 🌸",
+      "Today is a brand-new page. You get to write it gently. 💛",
+      "You have survived every hard day so far. That is a 100% success rate. ⭐",
+      "Be proud of how far you have come, even if the road felt long. 🌈",
+      "Your kindness matters more than you know — even the quiet kind. 💗",
+      "Rest is not quitting. You are allowed to pause and breathe. 🌿",
+      "Something good is on its way. Keep your heart open. 🌷",
+      "You do not have to have it all figured out today. Just this one day. ☀️",
+      "You are loved, you are enough, and you belong here. 💕",
+      "Small wins count. Drinking water, showing up, trying again — that counts. 🎉",
+      "The sun rises again every morning, and so do you. 🌅",
+      "You are stronger than the storm you are walking through. 🌈"
+    ];
+    var lastSunshine = -1;
+    var sunshineBtn = $('fbc-sunshine-btn');
+    var sunshineMsg = $('fbc-sunshine-message');
+    if (sunshineBtn && sunshineMsg) {
+      sunshineBtn.addEventListener('click', function () {
+        var picked = pickRandom(sunshineMessages, lastSunshine);
+        lastSunshine = picked.index;
+        sunshineMsg.textContent = picked.text;
+      });
+    }
+
+    /* ---------- 2. Encouragement for a difficult day ---------- */
+    var encourageMessages = [
+      "It's okay to have a hard day. Hard days don't make you a failure — they make you human. I'm proud of you for still being here. 💛",
+      "You don't have to fix everything today. Just breathe, drink some water, and take the next tiny step. That's enough. 🌸",
+      "This feeling will pass, even if it doesn't feel like it right now. You've gotten through hard moments before, and you will again. 🤍",
+      "You are not alone in this. Somewhere, someone is rooting for you — and I'm one of them. 💗",
+      "It's okay to cry. Tears are not weakness; they're your heart letting some of the weight out. 🌧️☀️",
+      "You are allowed to ask for help. Reaching out is brave, not a burden. 🤝",
+      "One day at a time. You only have to get through this one moment, then the next. 🌈",
+      "Your bad day does not define you. Tomorrow is a fresh start, and so is the next breath. ⭐",
+      "Be as kind to yourself as you would be to a friend going through this. You deserve that same gentleness. 💕",
+      "Even on the hardest days, you are still here — and that matters more than you know. 🌷"
+    ];
+    var lastEncourage = -1;
+    var encourageBtn = $('fbc-encourage-btn');
+    var encourageMsg = $('fbc-encourage-message');
+    if (encourageBtn && encourageMsg) {
+      encourageBtn.addEventListener('click', function () {
+        var picked = pickRandom(encourageMessages, lastEncourage);
+        lastEncourage = picked.index;
+        encourageMsg.textContent = picked.text;
+      });
+    }
+
+    /* ---------- 3. Daily affirmation ---------- */
+    var affirmations = [
+      "I am enough, just as I am.",
+      "I can do hard things, one step at a time.",
+      "I choose peace over worry today.",
+      "I am worthy of love and kindness.",
+      "I am growing, learning, and becoming stronger every day.",
+      "I let go of what I cannot control.",
+      "I am grateful for this new day.",
+      "My feelings are valid, and I honor them.",
+      "I trust myself to get through today.",
+      "I am brave, I am capable, I am loved."
+    ];
+    var affirmationEl = $('fbc-affirmation');
+    var affirmationNext = $('fbc-affirmation-next');
+    // Today's affirmation is picked by the date, so it stays the same all day.
+    var today = new Date();
+    var dayNumber = Math.floor(today.getTime() / 86400000);
+    var affirmationIndex = ((dayNumber % affirmations.length) + affirmations.length) % affirmations.length;
+    function showAffirmation() {
+      if (affirmationEl) { affirmationEl.textContent = "“" + affirmations[affirmationIndex] + "”"; }
+    }
+    showAffirmation();
+    if (affirmationNext) {
+      affirmationNext.addEventListener('click', function () {
+        affirmationIndex = (affirmationIndex + 1) % affirmations.length;
+        showAffirmation();
+      });
+    }
+
+    /* ---------- 4. Mood check-in ---------- */
+    var moodMessages = {
+      happy: "Wonderful! Let that happy feeling soak in. Maybe share a smile with someone today — joy grows when it's shared. 💛",
+      sad: "I'm sorry today feels heavy. It's okay to feel sad. Be gentle with yourself, and remember this feeling will pass. 💙",
+      stressed: "Let's slow down together. Take a deep breath — try the breathing exercise below. One thing at a time is enough. 🌿",
+      lonely: "You matter, and you are not as alone as it feels. Reach out to someone you trust, even with a small hello. 💗",
+      tired: "Your body is asking for rest, and that's okay. Rest is productive too. A nap, some water, and an early night can work wonders. 🌙",
+      hopeful: "Hold on to that hope — it's a light that will carry you forward. Good things are on their way. ⭐"
+    };
+    var moodMsg = $('fbc-mood-message');
+    var moodButtons = root.querySelectorAll('.fbc-mood-btn');
+    moodButtons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        moodButtons.forEach(function (b) { b.classList.remove('fbc-selected'); });
+        btn.classList.add('fbc-selected');
+        var mood = btn.getAttribute('data-mood');
+        if (moodMsg && moodMessages[mood]) {
+          moodMsg.textContent = moodMessages[mood];
+        }
+      });
+    });
+
+    /* ---------- 5. Gratitude list (saved on the visitor's own device) ---------- */
+    var gratitudeInput = $('fbc-gratitude-input');
+    var gratitudeBtn = $('fbc-gratitude-btn');
+    var gratitudeList = $('fbc-gratitude-list');
+    var gratitudeCount = $('fbc-gratitude-count');
+    var gratitudeKey = 'fbc-gratitude-list';
+    var gratitudeItems = [];
+    try {
+      var saved = localStorage.getItem(gratitudeKey);
+      if (saved) { gratitudeItems = JSON.parse(saved) || []; }
+    } catch (e) { gratitudeItems = []; }
+
+    function saveGratitude() {
+      try { localStorage.setItem(gratitudeKey, JSON.stringify(gratitudeItems)); } catch (e) { /* private mode: list still works for this visit */ }
+    }
+    function renderGratitude() {
+      if (!gratitudeList) { return; }
+      gratitudeList.innerHTML = '';
+      gratitudeItems.forEach(function (item, i) {
+        var li = document.createElement('li');
+        var span = document.createElement('span');
+        span.textContent = "💛 " + item;
+        var del = document.createElement('button');
+        del.type = 'button';
+        del.className = 'fbc-del';
+        del.textContent = '✕';
+        del.setAttribute('aria-label', 'Remove this gratitude note');
+        del.addEventListener('click', function () {
+          gratitudeItems.splice(i, 1);
+          saveGratitude();
+          renderGratitude();
+        });
+        li.appendChild(span);
+        li.appendChild(del);
+        gratitudeList.appendChild(li);
+      });
+      if (gratitudeCount) {
+        gratitudeCount.textContent = gratitudeItems.length === 0
+          ? 'Nothing saved yet — your first grateful thought is waiting. 🌸'
+          : 'You have saved ' + gratitudeItems.length + ' grateful thought' + (gratitudeItems.length === 1 ? '' : 's') + '. 🌷';
+      }
+    }
+    function addGratitude() {
+      if (!gratitudeInput) { return; }
+      var value = gratitudeInput.value.trim();
+      if (!value) {
+        gratitudeInput.focus();
+        return;
+      }
+      gratitudeItems.unshift(value);
+      gratitudeInput.value = '';
+      saveGratitude();
+      renderGratitude();
+      gratitudeInput.focus();
+    }
+    if (gratitudeBtn) {
+      gratitudeBtn.addEventListener('click', addGratitude);
+    }
+    if (gratitudeInput) {
+      gratitudeInput.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') { addGratitude(); }
+      });
+    }
+    renderGratitude();
+
+    /* ---------- 6. Breathing exercise: in 4s, hold 4s, out 4s, 4 rounds ---------- */
+    var breathCircle = $('fbc-breath-circle');
+    var breathStatus = $('fbc-breath-status');
+    var breathBtn = $('fbc-breath-btn');
+    var breathTimer = null;
+    var breathRunning = false;
+    var breathRound = 0;
+    var breathTotalRounds = 4;
+
+    function breathStop(message) {
+      breathRunning = false;
+      if (breathTimer) { clearTimeout(breathTimer); breathTimer = null; }
+      if (breathCircle) {
+        breathCircle.classList.remove('fbc-inhale', 'fbc-exhale');
+        breathCircle.textContent = 'Ready?';
+      }
+      if (breathStatus) { breathStatus.textContent = message; }
+      if (breathBtn) { breathBtn.textContent = 'Start breathing 🌬️'; }
+    }
+    function breathPhase(phase, round) {
+      if (!breathRunning) { return; }
+      if (phase === 'inhale') {
+        if (breathCircle) {
+          breathCircle.classList.remove('fbc-exhale');
+          breathCircle.classList.add('fbc-inhale');
+          breathCircle.textContent = 'Breathe in…';
+        }
+        if (breathStatus) { breathStatus.textContent = 'Round ' + round + ' of ' + breathTotalRounds + ' — breathe in slowly… 🌸'; }
+        breathTimer = setTimeout(function () { breathPhase('hold', round); }, 4000);
+      } else if (phase === 'hold') {
+        if (breathCircle) { breathCircle.textContent = 'Hold…'; }
+        if (breathStatus) { breathStatus.textContent = 'Round ' + round + ' of ' + breathTotalRounds + ' — hold it gently… 💛'; }
+        breathTimer = setTimeout(function () { breathPhase('exhale', round); }, 4000);
+      } else if (phase === 'exhale') {
+        if (breathCircle) {
+          breathCircle.classList.remove('fbc-inhale');
+          breathCircle.classList.add('fbc-exhale');
+          breathCircle.textContent = 'Breathe out…';
+        }
+        if (breathStatus) { breathStatus.textContent = 'Round ' + round + ' of ' + breathTotalRounds + ' — breathe out slowly… 🌿'; }
+        breathTimer = setTimeout(function () {
+          if (round >= breathTotalRounds) {
+            breathStop('Well done — you finished 4 calm rounds. How do you feel now? 🌈');
+            if (breathCircle) { breathCircle.textContent = 'Well done! 💗'; }
+          } else {
+            breathPhase('inhale', round + 1);
+          }
+        }, 4000);
+      }
+    }
+    if (breathBtn) {
+      breathBtn.addEventListener('click', function () {
+        if (breathRunning) {
+          breathStop('Paused. Tap Start whenever you are ready. 🌸');
+          return;
+        }
+        breathRunning = true;
+        breathRound = 1;
+        breathBtn.textContent = 'Stop ✕';
+        breathPhase('inhale', 1);
+      });
+    }
+  })();
+  </script>
+</section>
+
     <section>
       <h2>Welcome, just as you are</h2>
       <p>Recovery is a personal journey. Whether you're starting over, celebrating a milestone, or simply trying to make it through this moment, you deserve kindness and support. There is no need to compare your path with anyone else's.</p>
@@ -101,7 +675,7 @@
     </section>
     <section id="support">
       <h2>You're not alone</h2>
-      <p>Support can come from a trusted person, a healthcare professional, a peer recovery group, or a community service. If you're in the United States and need someone to talk to about mental health or substance-related distress, you can call or text <strong>988</strong>. For immediate danger or a medical emergency, call <strong>911</strong>.</p>
+      <p>Support can come from a trusted person, a healthcare professional, a peer recovery group, or a community service. If you're in the United States and need someone to talk to about mental health or substance use, these national resources can help:</p>
       <a class="btn" href="https://988lifeline.org/" target="_blank" rel="noopener noreferrer">Visit 988 Lifeline</a>
       <a class="btn" href="https://www.samhsa.gov/find-help" target="_blank" rel="noopener noreferrer">Find support through SAMHSA</a>
     </section>
